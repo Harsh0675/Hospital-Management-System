@@ -1,44 +1,36 @@
 # 🏥 CareFlow Hospital Management System
 
-> A full-stack hospital administration platform built with React, Express, and PostgreSQL.
+A hospital administration **prototype**: a React dashboard, a small Express API and a PostgreSQL schema.
 
-CareFlow models a real healthcare operations workflow across patients, doctors, appointments, pharmacy, laboratory services, rooms and beds, billing, and medical records.
+**[▶ Live demo](https://harsh0675.github.io/Hospital-Management-System/)**
 
-## Architecture
+## What works today
 
-```text
-React 18 + Vite
-      │
-      ▼
-Express REST API
-      │
-      ▼
-PostgreSQL
-```
-
-Authentication uses JWT with bcryptjs for password hashing. The frontend and backend are maintained as separate applications.
-
-## 🩺 Core Modules
-
-| Module | Purpose |
+| Part | Current state |
 |---|---|
-| Dashboard | Operational overview |
-| Patients | Registration, search, and records |
-| Doctors | Doctor management |
-| Appointments | Scheduling and tracking |
-| Pharmacy | Medicine and inventory workflows |
-| Laboratory | Test and lab workflows |
-| Rooms & Beds | Availability management |
-| Billing | Billing workflows |
-| Medical Records | Patient history and records |
+| Dashboard | Overview cards, today's appointments and department occupancy, using sample data |
+| Patients, Appointments, Doctors | Tables with sample data |
+| Pharmacy, Laboratory, Rooms & Beds, Billing, Medical Records | Placeholder screens |
+| Buttons such as "+ Add" | Not wired up yet |
+| Express API | Health check, demo login, and list and create routes that keep data in memory |
+| Database | Schema for patients, appointments and invoices; not yet connected to the API |
 
-## ⚙️ Technology
+The frontend does not call the API yet, and the dashboard opens without a login.
 
-**Frontend:** React 18, Vite 6, Lucide React  
-**Backend:** Node.js, Express, JWT, bcryptjs, CORS, dotenv  
-**Database:** PostgreSQL via `pg`
+## Roadmap
 
-## 🚀 Local Development
+- Connect the API to PostgreSQL
+- Load the frontend's data from the API
+- Add real authentication with hashed passwords and tokens
+- Build the placeholder modules
+
+## Technology
+
+- **Frontend:** React 18, Vite 6, Lucide React
+- **Backend:** Node.js, Express, CORS, dotenv
+- **Database:** PostgreSQL (schema only)
+
+## Run locally
 
 ```bash
 git clone https://github.com/Harsh0675/Hospital-Management-System.git
@@ -48,50 +40,35 @@ npm run install:all
 npm run dev
 ```
 
-Development services:
+| Service | Address |
+|---|---|
+| Frontend | http://localhost:5173 |
+| API | http://localhost:5000 |
 
-```text
-Frontend → http://localhost:5173
-API      → http://localhost:5000
-```
+No database is needed to run it.
 
-## 🔐 Demo Login
+## Demo API login
+
+`POST /api/auth/login` accepts this hardcoded demo account and returns a placeholder token:
 
 ```text
 Email:    admin@careflow.local
 Password: admin123
 ```
 
-For demonstration/development only. Do not use this credential in production.
+## Security and privacy
 
-## 🔒 Security & Privacy
+This is a learning project, **not a medical-record system**. Its API routes are unprotected. Use made-up data only, and never enter real patient information.
 
-This repository is a software-development demonstration, **not a production medical-record system**.
-
-- Use synthetic data only.
-- Never commit real patient information.
-- Keep passwords, database credentials, and API keys in environment variables.
-- Apply appropriate healthcare privacy, authentication, authorization, auditing, encryption, and compliance controls before any real-world deployment.
-
-## 📁 Structure
+## Structure
 
 ```text
-Hospital-Management-System/
-├── client/                 # React + Vite frontend
-├── server/                 # Express + PostgreSQL API
-├── .github/workflows/      # Automation / deployment workflows
-├── package.json            # Root scripts
-└── README.md
+client/              React + Vite frontend
+server/src/          Express API
+server/schema.sql    PostgreSQL schema
+.github/workflows/   Build checks and Pages deployment
 ```
 
-## 🎯 Engineering Value
+## Author
 
-CareFlow demonstrates multi-module product design, frontend/backend separation, REST API integration, authentication, relational persistence, and healthcare-domain workflow modeling.
-
-## 👨‍💻 Author
-
-**Harsh** — [GitHub](https://github.com/Harsh0675)
-
-## 📄 License
-
-See the repository license for usage terms.
+**Harsh Nagar** ([GitHub](https://github.com/Harsh0675))
