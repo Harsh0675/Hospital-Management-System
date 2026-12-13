@@ -47,3 +47,7 @@ jobs:
       - name: Verify server source
         working-directory: server
         run: node --check src/server.js
+
+      - name: Run API tests
+        working-directory: server
+        run: npm test
